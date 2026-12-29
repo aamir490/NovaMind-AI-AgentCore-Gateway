@@ -1,0 +1,44 @@
+[
+    {
+        "name": "get_stock",
+        "description": "Check available inventory and stock status for a product using its unique product ID.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "product_id": {
+                    "type": "string",
+                    "description": "Unique product identifier, for example P1001"
+                }
+            },
+            "required": ["product_id"]
+        }
+    },
+    {
+        "name": "get_price",
+        "description": "Retrieve the current price of a product in Indian Rupees using its product ID.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "product_id": {
+                    "type": "string",
+                    "description": "Unique product identifier, for example P1001"
+                }
+            },
+            "required": ["product_id"]
+        }
+    },
+    {
+        "name": "track_order",
+        "description": "Retrieve customer order information and current order status using an order ID.",
+        "inputSchema": {
+            "type": "object",
+            "properties": {
+                "order_id": {
+                    "type": "string",
+                    "description": "Unique order identifier, for example ORD-1001"
+                }
+            },
+            "required": ["order_id"]
+        }
+    }
+]

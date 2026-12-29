@@ -1,0 +1,20 @@
+{
+    "Version":  "2012-10-17",
+    "Statement":  [
+                      {
+                          "Effect":  "Allow",
+                          "Principal":  {
+                                            "Service":  "bedrock-agentcore.amazonaws.com"
+                                        },
+                          "Condition":  {
+                                            "ArnLike":  {
+                                                            "aws:SourceArn":  "arn:aws:bedrock-agentcore:us-east-1:__AWS_ACCOUNT_ID__:gateway/__GATEWAY_NAME__-*"
+                                                        },
+                                            "StringEquals":  {
+                                                                 "aws:SourceAccount":  "__AWS_ACCOUNT_ID__"
+                                                             }
+                                        },
+                          "Action":  "sts:AssumeRole"
+                      }
+                  ]
+}

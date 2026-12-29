@@ -1,0 +1,18 @@
+{
+    "Version":  "2012-10-17",
+    "Statement":  [
+                      {
+                          "Effect":  "Allow",
+                          "Resource":  "arn:aws:logs:us-east-1:__AWS_ACCOUNT_ID__:log-group:/aws/lambda/__LAMBDA_NAME__",
+                          "Action":  "logs:CreateLogGroup"
+                      },
+                      {
+                          "Effect":  "Allow",
+                          "Resource":  "arn:aws:logs:us-east-1:__AWS_ACCOUNT_ID__:log-group:/aws/lambda/__LAMBDA_NAME__:log-stream:*",
+                          "Action":  [
+                                         "logs:CreateLogStream",
+                                         "logs:PutLogEvents"
+                                     ]
+                      }
+                  ]
+}

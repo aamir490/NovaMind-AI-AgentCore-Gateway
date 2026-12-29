@@ -1,0 +1,21 @@
+# Private runtime and credentials
+.runtime/
+_audit/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.aws/
+.streamlit/secrets.toml
+__pycache__/
+*.py[cod]
+*.bak
+*.zip
+*.pem
+*.key
+*.log
+*.lock
+frontend_backup*/
+.pytest_cache/
+infrastructure/rendered/
