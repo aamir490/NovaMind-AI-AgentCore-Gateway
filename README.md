@@ -44,6 +44,30 @@ Imagine a retail support team that needs to answer questions about product prici
 
 This pattern is applicable to customer support, inventory operations and internal business assistants. The lab itself uses synthetic data, has no commerce integration, and cannot create orders or modify stock.
 
+## What is Amazon Bedrock AgentCore?
+
+Amazon Bedrock AgentCore is a set of modular services for building, deploying and operating AI agents. It is designed to work with different agent frameworks and foundation models, while providing capabilities for secure access to tools and data, scalable agent operation and production monitoring. Teams can use the services together or adopt only the parts their design needs. [AWS AgentCore overview](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/what-is-bedrock-agentcore.html)
+
+For this project, AgentCore is the AWS platform that provides the Gateway used by the agent to reach business tools. The agent itself runs locally with Strands, and Amazon Bedrock provides model inference; this project does not deploy an AgentCore Runtime. That separation makes the Gateway's role easier to see in a small learning application.
+
+### How AgentCore fits this project
+
+The project keeps the agent and model interaction in the local application, while AgentCore Gateway provides the managed connection to remote tools.
+
+![AgentCore Gateway connects an MCP client to tools and resources](agw_pic/agentcore-gwy.png)
+
+## What is AgentCore Gateway?
+
+AgentCore Gateway provides an endpoint through which agents can discover and use tools. It can connect to existing MCP servers and turn supported sources such as APIs and AWS Lambda functions into MCP-compatible tools. A Gateway can organize multiple targets, giving an agent a consistent way to discover capabilities and call the selected tool. AWS documents Gateway targets, tool discovery and authorization as core Gateway concepts. [Gateway core concepts](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-core-concepts.html) · [Create a Gateway](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-create-api.html)
+
+In NovaMind AI, the local Strands agent uses an MCP client to discover three read-only inventory operations. Gateway routes those calls to an AWS Lambda target, which reads the project's synthetic product and order records. This keeps tool execution separate from model reasoning and gives the agent a standard interface for retrieving current task facts instead of relying on facts embedded in its prompt.
+
+### From a question to a business tool
+
+With a Gateway-connected agent, the model can select a suitable tool and use the returned result to answer a question. The diagram compares that flow with a chatbot that has no connection to business data.
+
+![A Gateway-connected agent selects a tool to retrieve business data](agw_pic/AgentCore_Gateway.png)
+
 ## AWS Solution Architecture
 
 ![NovaMind AI AWS AgentCore Gateway Architecture](assets/00_aws_architecture_diagram.png)
